@@ -33,8 +33,8 @@
 
 - title: Density Estimation with Neural ODEs and Density Estimation with FFJORDs
   date: 2020-07-03
-  url: https://git.io/JiWaG # Jupyter notebook 1
-  # Jupyter notebook 2: https://git.io/JiW2H
+  url: https://github.com/DiffEqML/torchdyn/blob/349fbae0576a38bdb138633cfea4483706e11dd0/docs/tutorials/07a_continuous_normalizing_flows.ipynb
+  # Jupyter notebook 2: https://github.com/DiffEqML/torchdyn/blob/45ae9dd2649bf124e184d72c6741a25583f998b4/tutorials/module4-model/m4a_approximate_continuous_normalizing_flows.ipynb
   authors:
     - name: torchdyn
       url: https://torchdyn.readthedocs.io

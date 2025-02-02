@@ -82,7 +82,7 @@
   description: Proposes to use flows to transform anisotropic sentence embedding distributions from BERT to a smooth and isotropic Gaussian, learned through unsupervised objective. Demonstrates performance gains over SOTA sentence embeddings on semantic textual similarity tasks. Code available at <https://github.com/bohanli/BERT-flow>.
 
 - title: Normalizing Kalman Filters for Multivariate Time Series Analysis
-  url: https://assets.amazon.science/ea/0c/88b7bdd54eae8c08983fa4cc3e06/normalizing-kalman-filters-for-multivariate-time-series-analysis.pdf
+  url: https://www.amazon.science/publications/normalizing-kalman-filters-for-multivariate-time-series-analysis
   date: 2020-12-06
   authors:
     - name: Emmanuel de Bézenac

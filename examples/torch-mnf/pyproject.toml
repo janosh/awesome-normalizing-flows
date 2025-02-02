@@ -1,0 +1,78 @@
+[build-system]
+requires = ["uv_build>=0.13.12"]
+build-backend = "uv_build"
+
+[project]
+name = "torch-mnf"
+version = "0.2.0"
+description = "PyTorch implementation of Multiplicative Normalizing Flows"
+authors = [{ name = "Janosh Riebesell", email = "janosh.riebesell@gmail.com" }]
+readme = "readme.md"
+license = "MIT"
+keywords = [
+    "autoregressive models",
+    "generative models",
+    "machine learning",
+    "multiplicative normalizing flows",
+    "probabilistic programming",
+    "pytorch",
+]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+urls = { Homepage = "https://github.com/janosh/awesome-normalizing-flows/tree/main/examples/torch-mnf" }
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "seaborn",
+    "torch",
+    "torchvision",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", # conflicts with ruff format
+    "CPY001", # no per-file copyright headers, license file covers the repo
+    "N",      # uppercase names mirror the papers' math notation (W, L, U, K, NSF_AR)
+    "PTH",    # prefer os.path over pathlib
+]
+pydocstyle.convention = "google"
+isort.lines-after-imports = 2
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"] # re-exports
+"*.ipynb" = [
+    "ANN",     # exploratory notebook code
+    "D",       # notebook cells are documented by markdown cells
+    "ERA001",  # alternative flow setups kept commented out for readers to toggle
+    "PLR0913", # training loop takes model, optimizer, data and logging args
+    "T201",    # prints are notebook output
+]
+"tests/*" = [
+    "INP001",  # tests are not a package
+    "PLR2004", # loss and accuracy thresholds are test inputs
+    "S101",    # pytest asserts
+]
+"torch_mnf/flows/spline_flow.py" = [
+    "PLR0913", # spline params mirror the reference implementation
+    "PLR0915", # RQS is a direct port of the reference implementation
+]

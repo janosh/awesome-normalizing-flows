@@ -1,0 +1,5 @@
+__pycache__
+data/MNIST
+runs
+*logs
+build/

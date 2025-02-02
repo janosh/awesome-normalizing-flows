@@ -2,7 +2,7 @@
 
 """Script to generate readme.md from data/*.yml files."""
 
-import datetime
+import datetime as dt
 import os
 import re
 from typing import TypedDict
@@ -27,12 +27,12 @@ class Item(TypedDict):
 
     title: str
     authors: list[Author]
-    date: datetime.date
+    date: dt.date
     lang: str
     url: str
     description: str
     repo: str | None
-    date_added: datetime.date | None
+    date_added: dt.date | None
 
 
 class Section(TypedDict):
@@ -96,15 +96,17 @@ def validate_item(itm: Item, section_title: str) -> None:
     authors = itm["authors"]
     if "et al" in authors or "et. al" in authors:
         errors += [
-            f"Incomplete authors in {title}: don't use 'et al' in {authors = }, list "
-            "them all"
+            (
+                f"Incomplete authors in {title}: don't use 'et al' in {authors = }, "
+                "list them all"
+            )
         ]
 
-    if not isinstance(itm["date"], datetime.date):
+    if not isinstance(itm["date"], dt.date):
         errors += [f"Invalid date in {title}: {itm['date']}"]
 
     for date_field in ("date_added", "last_updated"):
-        if (date := itm.get(date_field)) and not isinstance(date, datetime.date):
+        if (date := itm.get(date_field)) and not isinstance(date, dt.date):
             errors += [f"Invalid {date_field} in {title}: {date}"]
 
     if errors:
@@ -133,8 +135,8 @@ if __name__ == "__main__":
                 # print language subsection title if this is the first item
                 # with that language
                 section["markdown"] += (
-                    f'<br>\n\n### <img src="assets/{lang.lower()}.svg" alt="{lang}" '
-                    f'height="20px"> &nbsp;{lang} {key.title()}\n\n'
+                    f'<br>\n\n### <img src="data/assets/{lang.lower()}.svg" '
+                    f'alt="{lang}" height="20px"> &nbsp;{lang} {key.title()}\n\n'
                 )
 
             validate_item(itm, section["title"])
@@ -156,9 +158,8 @@ if __name__ == "__main__":
                 auth_str = auth["name"]
                 if url := auth.get("url"):
                     if not url.startswith("https://"):
-                        raise ValueError(
-                            f"Invalid author {url=}, must start with https://"
-                        )
+                        msg = f"Invalid author {url=}, must start with https://"
+                        raise ValueError(msg)
                     auth_str = f"[{auth_str}]({url})"
                 return auth_str
 
