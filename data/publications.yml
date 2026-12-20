@@ -27,14 +27,14 @@
   description: |
     Introduces MADE, a feed-forward network that uses carefully constructed binary masks on its weights to control the precise flow of information through the network. The masks ensure that each output unit receives signals only from input units that come before it in some arbitrary order. Yet all outputs can be computed in a single pass.
 
-       A popular and efficient way to make flows autoregressive is to construct them from MADE nets.
+    A popular and efficient way to make flows autoregressive is to construct them from MADE nets.
 
-       <a href="https://github.com/janosh/diagrams/tree/main/assets/made">
-         <picture>
-           <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made-dark.avif">
-           <img alt="Masked Autoencoder for Distribution Estimation" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made.svg">
-         </picture>
-       </a>
+    <a href="https://github.com/janosh/diagrams/tree/main/assets/made">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made-dark.avif">
+        <img alt="Masked Autoencoder for Distribution Estimation" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made.svg">
+      </picture>
+    </a>
 
 - title: Variational Inference with Normalizing Flows
   url: https://arxiv.org/abs/1505.05770

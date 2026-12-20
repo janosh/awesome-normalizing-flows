@@ -294,18 +294,23 @@ A list of awesome resources for understanding and applying normalizing flows (NF
 
 <br>
 
-## 📦 Packages <small>(14)</small>
+## 📦 Packages <small>(15)</small>
 
 <br>
 
 ### <img src="data/assets/pytorch.svg" alt="PyTorch" height="20px"> &nbsp;PyTorch Packages
+
+1. 2023-08-07 - [CJD-Flows](https://github.com/USFlows/cjd-flows) by [Faried Abu Zaid](https://fariedabuzaid.github.io)
+&ensp;
+<img src="https://img.shields.io/github/stars/USFlows/cjd-flows" alt="GitHub repo stars" valign="middle" /><br>
+   PyTorch flows with a constant Jacobian determinant (volume-preserving up to a global scale, as in NICE) and a learnable radial base, so density level sets are latent norm balls. Used for anomaly detection, neural-network verification and conformal prediction regions. [[Docs](https://usflows.github.io/cjd-flows)]
 
 1. 2022-05-21 - [Zuko](https://github.com/francois-rozet/zuko) by [François Rozet](https://francois-rozet.github.io)
 &ensp;
 <img src="https://img.shields.io/github/stars/francois-rozet/zuko" alt="GitHub repo stars" valign="middle" /><br>
    Zuko is a Python package that implements normalizing flows in PyTorch. It relies heavily on PyTorch's built-in distributions and transformations, which makes the implementation concise, easy to understand and extend. The API is fully documented with references to the original papers.
 
-Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likelihood-free AMortized Posterior Estimation with PyTorch.
+   Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likelihood-free AMortized Posterior Estimation with PyTorch.
 
 1. 2021-01-25 - [Jammy Flows](https://github.com/thoglu/jammy_flows) by [Thorsten Glüsenkamp](https://github.com/thoglu)
 &ensp;
@@ -396,7 +401,7 @@ Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likel
 &ensp;
 <img src="https://img.shields.io/github/stars/deeprob-org/deeprob-kit" alt="GitHub repo stars" valign="middle" /><br>
    A general-purpose Python library providing a collection of deep probabilistic models (DPMs) which are easy to use and extend.
-Implements flows such as MAF, RealNVP and NICE.
+   Implements flows such as MAF, RealNVP and NICE.
 
 1. 2021-08-21 - [NICE: Non-linear Independent Components Estimation](https://github.com/MaximeVandegar/Papers-in-100-Lines-of-Code/tree/main/NICE_Non_linear_Independent_Components_Estimation) by Maxime Vandegar
 &ensp;
@@ -481,10 +486,10 @@ Implements flows such as MAF, RealNVP and NICE.
 <img src="https://img.shields.io/github/stars/davidinouye/destructive-deep-learning" alt="GitHub repo stars" valign="middle" /><br>
    Code base for the paper [Deep Density Destructors](https://proceedings.mlr.press/v80/inouye18a.html) by Inouye & Ravikumar (2018). An entire suite of iterative methods including tree-based as well as Gaussianization methods which are similar to normalizing flows except they converge iteratively instead of fully parametrized. That is, they still use bijective transforms, compute the Jacobian, check the likelihood and you can still sample and get probability density estimates. The only difference is you repeat the following two steps until convergence:
 
-1. compute one layer or block layer (e.g. Marginal Gaussianization + PCA rotation)
-1. check for convergence (e.g log-likelihood using the change-of-variables formula)
+   1. compute one layer or block layer (e.g. Marginal Gaussianization + PCA rotation)
+   1. check for convergence (e.g log-likelihood using the change-of-variables formula)
 
-Table 1 in the paper has a good comparison with traditional NFs.
+   Table 1 in the paper has a good comparison with traditional NFs.
 
 1. 2017-07-11 - [Normalizing Flows Overview](https://www.pymc.io/projects/examples/en/2022.12.0/variational_inference/normalizing_flows_overview.html) by PyMC3<br>
    A very helpful notebook showcasing how to work with flows in practice and comparing it to PyMC3's NUTS-based HMC kernel. Based on [Theano](https://github.com/Theano/Theano).

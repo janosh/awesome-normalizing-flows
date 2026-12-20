@@ -10,7 +10,8 @@ on:
 
 jobs:
   make-readme:
-    if: github.repository_owner == 'janosh' # don't run on forks
+    # skip forks, and PRs from forks: their branch isn't in this repo and GITHUB_TOKEN can't push to it
+    if: github.repository_owner == 'janosh' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
@@ -21,7 +22,7 @@ jobs:
       - name: Set up python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: pip install pyyaml

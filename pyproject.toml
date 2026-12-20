@@ -15,7 +15,7 @@ default_install_hook_types = ["pre-commit", "commit-msg"]
 
 [[tool.prek.repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.6"
+rev = "v0.17.8"
 hooks = [
   # rules and target version live in [tool.ruff] (examples/torch-mnf has its own config)
   { id = "ruff-check", args = ["--fix"] },
@@ -35,15 +35,20 @@ hooks = [
   { id = "end-of-file-fixer" },
   { id = "mixed-line-ending" },
   { id = "trailing-whitespace" },
+  # brackets belong around the whole link: [[link](url)], not [[link]](url)
+  { id = "deny-pattern", name = "deny brackets inside links", args = ['\]\]\('], types = ["markdown"] },
+  { id = "deny-pattern", name = "deny http: URLs", args = ["http:"], exclude_types = ["svg", "pdf"], exclude = '^pyproject\.toml$' },
 ]
 
 [[tool.prek.repos]]
-repo = "https://github.com/igorshubovych/markdownlint-cli"
-rev = "v0.50.1"
+repo = "https://github.com/rvben/rumdl-pre-commit"
+rev = "v0.4.2"
 hooks = [
   # MD013: line length (markdown is never hard-wrapped)
   # MD033: inline HTML (readme anchors, images and badges)
-  { id = "markdownlint", args = ["--disable", "MD013", "MD033", "--"] },
+  # MD051: rumdl's slugs drop the <img>/&nbsp; prefix and emoji variation selectors that
+  # GitHub keeps in heading anchors, so it flags the working ToC links as broken
+  { id = "rumdl-check", args = ["--disable", "MD013,MD033,MD051"] },
 ]
 
 [[tool.prek.repos]]
@@ -64,21 +69,6 @@ hooks = [
 
 [[tool.prek.repos]]
 repo = "local"
-
-[[tool.prek.repos.hooks]]
-id = "no-bracket-links"
-name = "Brackets should not be inside links [[link]](url) -> [[link](url)]"
-entry = '\]\]\('
-language = "pygrep"
-types = ["markdown"]
-
-[[tool.prek.repos.hooks]]
-id = "no-http"
-name = "URLs must use HTTPS"
-entry = "http:"
-language = "pygrep"
-exclude_types = ["svg", "pdf"]
-exclude = '^pyproject\.toml$'
 
 [[tool.prek.repos.hooks]]
 id = "make-readme"

@@ -142,3 +142,15 @@
   lang: JAX
   docs: https://gwkokab.readthedocs.io
   description: A JAX-based gravitational-wave population inference toolkit for parametric models
+
+- title: CJD-Flows
+  date: 2023-08-07
+  date_added: 2026-12-20
+  last_updated: 2026-12-20
+  url: https://github.com/USFlows/cjd-flows
+  authors:
+    - name: Faried Abu Zaid
+      url: https://fariedabuzaid.github.io
+  lang: PyTorch
+  docs: https://usflows.github.io/cjd-flows
+  description: PyTorch flows with a constant Jacobian determinant (volume-preserving up to a global scale, as in NICE) and a learnable radial base, so density level sets are latent norm balls. Used for anomaly detection, neural-network verification and conformal prediction regions.
