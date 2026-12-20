@@ -5,6 +5,7 @@
 import datetime as dt
 import os
 import re
+import textwrap
 from typing import TypedDict
 
 import yaml
@@ -177,7 +178,8 @@ if __name__ == "__main__":
                     ' valign="middle" />'
                 )
 
-            md_str += "<br>\n   " + description.removesuffix("\n")
+            # indent every line so multi-line descriptions stay inside the list item
+            md_str += "<br>\n" + textwrap.indent(description.removesuffix("\n"), "   ")
             if docs := itm.get("docs"):
                 md_str += f" [[Docs]({docs})]"
             if repo := itm.get("repo"):
