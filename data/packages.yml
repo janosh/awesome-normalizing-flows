@@ -142,3 +142,15 @@
   lang: JAX
   docs: https://gwkokab.readthedocs.io
   description: A JAX-based gravitational-wave population inference toolkit for parametric models
+
+- title: CJD-Flows
+  date: 2022-11-03
+  date_added: 2026-12-20
+  last_updated: 2026-12-20
+  url: https://github.com/USFlows/cjd-flows
+  authors:
+    - name: Faried Abu Zaid
+      url: https://fariedabuzaid.github.io
+  lang: PyTorch
+  docs: https://usflows.github.io/cjd-flows
+  description: Normalizing flows with a constant Jacobian determinant (uniformly scaling flows) and a learnable radial base distribution. Data-space density level sets are exact pre-images of latent norm balls, which gives exact likelihoods, faithful anomaly scores, verifiable density constraints, ONNX export and split-conformal prediction regions with exact volume.
